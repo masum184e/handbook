@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-software-testing/Stress Testing" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true">Stress Testing | Md Masum Billah - Handbook</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://masum184e.github.io/handbook/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://masum184e.github.io/handbook/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://masum184e.github.io/handbook/docs/software-testing/Stress Testing"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Stress Testing | Md Masum Billah - Handbook"><meta data-rh="true" name="description" content="Stress testing is a type of testing used to evaluate how a system, application, software, server, database, or infrastructure behaves when it is subjected to extreme or abnormal operating conditions."><meta data-rh="true" property="og:description" content="Stress testing is a type of testing used to evaluate how a system, application, software, server, database, or infrastructure behaves when it is subjected to extreme or abnormal operating conditions."><link data-rh="true" rel="icon" href="/handbook/img/mb-logo.png"><link data-rh="true" rel="canonical" href="https://masum184e.github.io/handbook/docs/software-testing/Stress Testing"><link data-rh="true" rel="alternate" href="https://masum184e.github.io/handbook/docs/software-testing/Stress Testing" hreflang="en"><link data-rh="true" rel="alternate" href="https://masum184e.github.io/handbook/docs/software-testing/Stress Testing" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://Z4KTJJ1USA-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Software Testing","item":"https://masum184e.github.io/handbook/docs/category/software-testing"},{"@type":"ListItem","position":2,"name":"Stress Testing","item":"https://masum184e.github.io/handbook/docs/software-testing/Stress Testing"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="Md Masum Billah - Handbook" href="/handbook/opensearch.xml"><link rel="stylesheet" href="/handbook/assets/css/styles.82264dc9.css">
+<script src="/handbook/assets/js/runtime~main.154bd3c1.js" defer="defer"></script>
+<script src="/handbook/assets/js/main.7a885a26.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/handbook/img/mb-logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/handbook/"><div class="navbar__logo"><img src="/handbook/img/mb-logo.png" alt="Md Masum Billah" class="themedComponent_mlkZ themedComponent--light_NVdE" height="10" width="30"><img src="/handbook/img/mb-logo.png" alt="Md Masum Billah" class="themedComponent_mlkZ themedComponent--dark_xIcU" height="10" width="30"></div><b class="navbar__title text--truncate">Md Masum Billah</b></a><a class="navbar__item navbar__link" href="/handbook/">Handbook</a><a class="navbar__item navbar__link" href="/handbook/docs/roadmap">Roadmap</a><a href="https://mdmasumbillah.vercel.app/blogs" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Thoughts</a><a href="https://mdmasumbillah.vercel.app/projects" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Projects</a><a href="https://mdmasumbillah.vercel.app/academy" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Academy</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://drive.google.com/file/d/1Ca7hBqPzyat2WKleedcHtMZYINEkkeSH/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Resume<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/masum184e" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://mdmasumbillah.vercel.app/" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Portfolio<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="navbarSearchContainer_Bca1"><button type="button" class="DocSearch DocSearch-Button" aria-label="Search (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys"></span></button></div><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--active" href="/handbook/docs/category/software-testing"><span title="Software Testing" class="categoryLinkLabel_W154">Software Testing</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/"><span title="Introduction" class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Funtional Testing"><span title="Funtional Testing" class="linkLabel_WmDU">Funtional Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Non Funtional Testing"><span title="Non Funtional Testing" class="linkLabel_WmDU">Non Funtional Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Load Testing"><span title="Load Testing" class="linkLabel_WmDU">Load Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/handbook/docs/software-testing/Stress Testing"><span title="Stress Testing" class="linkLabel_WmDU">Stress Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Soak Testing"><span title="Soak Testing" class="linkLabel_WmDU">Soak Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Spike Testing"><span title="Spike Testing" class="linkLabel_WmDU">Spike Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Security Testing"><span title="Security Testing" class="linkLabel_WmDU">Security Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Unit Testing"><span title="Unit Testing" class="linkLabel_WmDU">Unit Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Monkey Testing"><span title="Monkey Testing" class="linkLabel_WmDU">Monkey Testing</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/Gorilla Testing"><span title="Gorilla Testing" class="linkLabel_WmDU">Gorilla Testing</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/handbook/docs/software-testing/Tools/Playwright"><span title="Tools" class="categoryLinkLabel_W154">Tools</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/gorilla"><span title="**Gorilla Testing in Software Testing – Detailed Explanation**" class="linkLabel_WmDU">**Gorilla Testing in Software Testing – Detailed Explanation**</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/handbook/docs/software-testing/monk"><span title="monk" class="linkLabel_WmDU">monk</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/handbook/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/handbook/docs/category/software-testing"><span>Software Testing</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Stress Testing</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Stress Testing</h1></header><p><strong>Stress testing</strong> is a type of testing used to evaluate how a system, application, software, server, database, or infrastructure behaves when it is subjected to extreme or abnormal operating conditions.</p>
+<p>The main objective is to determine the <strong>breaking point of a system</strong>, identify its weaknesses, and understand how it behaves when the workload exceeds its normal operating capacity.</p>
+<p>In simple terms:</p>
+<p>Stress testing checks whether a system can survive under extreme pressure without crashing, losing data, or behaving incorrectly.</p>
+<p><strong>Objectives of stress testing</strong></p>
+<p>The major objectives are:</p>
+<ol>
+<li class="">
+<p><strong>Identify the breaking point</strong>: Determine the maximum workload a system can handle before it fails.</p>
+</li>
+<li class="">
+<p><strong>Evaluate system stability</strong>: Check whether the system remains stable under extreme workloads.</p>
+</li>
+<li class="">
+<p><strong>Identify performance bottlenecks</strong>: Find components that limit system performance, such as:</p>
+<ul>
+<li class="">CPU</li>
+<li class="">RAM</li>
+<li class="">Network bandwidth</li>
+<li class="">Database connections</li>
+<li class="">Disk I/O</li>
+<li class="">Application servers</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Test error handling</strong>: Determine whether the system handles failures properly instead of producing unexpected results.</p>
+</li>
+<li class="">
+<p><strong>Evaluate recovery capability</strong>: Check whether the system returns to normal operation after extreme pressure is removed.</p>
+</li>
+<li class="">
+<p><strong>Verify data integrity</strong>: Ensure that the system does not lose, corrupt, or duplicate data during stressful conditions.</p>
+</li>
+<li class="">
+<p><strong>Evaluate scalability</strong>: Understand whether additional resources can improve the system&#x27;s ability to handle higher workloads.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="inside-stress-testing">Inside Stress Testing<a href="#inside-stress-testing" class="hash-link" aria-label="Direct link to Inside Stress Testing" title="Direct link to Inside Stress Testing" translate="no">​</a></h2>
+<p>Stress testing generally involves gradually increasing the workload beyond the system&#x27;s normal operating limits.</p>
+<p>Consider an application that normally supports 5,000 concurrent users.</p>
+<p><strong>Example: Increasing workload during stress testing</strong></p>
+<p>The tester observes system behavior at every stage.</p>
+<table><thead><tr><th>Concurrent users</th><th>Response time</th><th>System behavior</th></tr></thead><tbody><tr><td>1,000</td><td>0.5 seconds</td><td>Normal</td></tr><tr><td>5,000</td><td>1 second</td><td>Stable</td></tr><tr><td>10,000</td><td>3 seconds</td><td>Slower</td></tr><tr><td>20,000</td><td>8 seconds</td><td>Severe degradation</td></tr><tr><td>30,000</td><td>Timeout</td><td>System failure</td></tr></tbody></table>
+<p>The exact results depend on the application and infrastructure.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="types-of-stress-testing">Types of stress testing<a href="#types-of-stress-testing" class="hash-link" aria-label="Direct link to Types of stress testing" title="Direct link to Types of stress testing" translate="no">​</a></h2>
+<p>There are several common types of stress testing.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="application-stress-testing">Application stress testing<a href="#application-stress-testing" class="hash-link" aria-label="Direct link to Application stress testing" title="Direct link to Application stress testing" translate="no">​</a></h3>
+<p>Tests an application under extreme workloads.</p>
+<p>Example:</p>
+<ul>
+<li class="">A banking application receives thousands of simultaneous login requests.</li>
+<li class="">The tester checks whether authentication continues working correctly.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="server-stress-testing">Server stress testing<a href="#server-stress-testing" class="hash-link" aria-label="Direct link to Server stress testing" title="Direct link to Server stress testing" translate="no">​</a></h3>
+<p>Tests how a server behaves when CPU, memory, processing, and connection demands become excessive.</p>
+<p>Example:</p>
+<ul>
+<li class="">Increasing requests sent to a web server.</li>
+<li class="">Monitoring CPU utilization and memory consumption.</li>
+<li class="">Checking whether the server crashes or becomes unresponsive.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-stress-testing">Database stress testing<a href="#database-stress-testing" class="hash-link" aria-label="Direct link to Database stress testing" title="Direct link to Database stress testing" translate="no">​</a></h3>
+<p>Tests database performance under extreme query and transaction loads.</p>
+<p>Example:</p>
+<ul>
+<li class="">Thousands of users simultaneously execute SQL queries.</li>
+<li class="">Multiple users perform insert, update, and delete operations.</li>
+<li class="">The tester checks database response time, connection limits, locking, and deadlocks.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-stress-testing">Network stress testing<a href="#network-stress-testing" class="hash-link" aria-label="Direct link to Network stress testing" title="Direct link to Network stress testing" translate="no">​</a></h3>
+<p>Tests network performance under heavy traffic conditions.</p>
+<p>Example:</p>
+<ul>
+<li class="">Generating large amounts of network traffic.</li>
+<li class="">Checking bandwidth utilization, packet loss, latency, and connection stability.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="endurance-stress-testing">Endurance stress testing<a href="#endurance-stress-testing" class="hash-link" aria-label="Direct link to Endurance stress testing" title="Direct link to Endurance stress testing" translate="no">​</a></h3>
+<p>Tests whether a system can maintain stability over an extended period under sustained high workloads.</p>
+<p>Example:</p>
+<ul>
+<li class="">Running an application continuously for 24 or 48 hours under heavy load.</li>
+<li class="">Monitoring memory leaks, resource exhaustion, and performance degradation.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="spike-stress-testing">Spike stress testing<a href="#spike-stress-testing" class="hash-link" aria-label="Direct link to Spike stress testing" title="Direct link to Spike stress testing" translate="no">​</a></h3>
+<p>Tests how a system responds to sudden, extreme increases in workload.</p>
+<p>Example:</p>
+<p>An online examination system usually receives 1,000 requests per minute. Suddenly, 20,000 students attempt to log in simultaneously.</p>
+<p>The tester checks whether the system can handle the sudden increase and recover afterward.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stress-testing-vs-load-testing-vs-performance-testing">Stress testing vs. load testing vs. performance testing<a href="#stress-testing-vs-load-testing-vs-performance-testing" class="hash-link" aria-label="Direct link to Stress testing vs. load testing vs. performance testing" title="Direct link to Stress testing vs. load testing vs. performance testing" translate="no">​</a></h2>
+<p>These terms are related but have different meanings.</p>
+<table><thead><tr><th>Testing type</th><th>Main purpose</th></tr></thead><tbody><tr><td>Performance testing</td><td>Evaluates speed, stability, scalability, and responsiveness</td></tr><tr><td>Load testing</td><td>Evaluates performance under expected workload</td></tr><tr><td>Stress testing</td><td>Evaluates behavior beyond normal operating limits</td></tr><tr><td>Spike testing</td><td>Evaluates sudden workload increases</td></tr><tr><td>Endurance testing</td><td>Evaluates performance over an extended period</td></tr><tr><td>Volume testing</td><td>Evaluates behavior with large amounts of data</td></tr></tbody></table>
+<p><strong>Example:</strong></p>
+<p>Suppose an e-commerce website is designed for 10,000 concurrent users.</p>
+<ul>
+<li class="">Load testing: Test the website with 10,000 users.</li>
+<li class="">Stress testing: Increase the workload to 15,000, 20,000, or more users.</li>
+<li class="">Spike testing: Suddenly increase users from 1,000 to 20,000.</li>
+<li class="">Endurance testing: Maintain a high workload for 24 hours.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Load, Stress, Spike" src="/handbook/assets/images/load_stress_spike-af507ff9cab07cf2d9bc7ebb2769570c.png" width="1156" height="706" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="important-metrics-used-in-stress-testing">Important metrics used in stress testing<a href="#important-metrics-used-in-stress-testing" class="hash-link" aria-label="Direct link to Important metrics used in stress testing" title="Direct link to Important metrics used in stress testing" translate="no">​</a></h2>
+<p>Several metrics are monitored to evaluate system behavior.</p>
+<table><thead><tr><th>Metric</th><th>Meaning</th></tr></thead><tbody><tr><td>Response time</td><td>Time required to respond to a request</td></tr><tr><td>Throughput</td><td>Number of requests or transactions processed per second</td></tr><tr><td>CPU utilization</td><td>Percentage of CPU resources being used</td></tr><tr><td>Memory utilization</td><td>Amount of RAM consumed</td></tr><tr><td>Error rate</td><td>Percentage of failed requests</td></tr><tr><td>Network latency</td><td>Time required for network communication</td></tr><tr><td>Packet loss</td><td>Percentage of network packets lost</td></tr><tr><td>Concurrent users</td><td>Number of users active simultaneously</td></tr><tr><td>Recovery time</td><td>Time required to restore normal operation</td></tr></tbody></table>
+<p><strong>Example of performance metrics</strong></p>
+<p>Suppose a stress test produces the following results:</p>
+<table><thead><tr><th>Metric</th><th>Normal load</th><th>Extreme load</th></tr></thead><tbody><tr><td>CPU utilization</td><td>35%</td><td>98%</td></tr><tr><td>Memory utilization</td><td>40%</td><td>95%</td></tr><tr><td>Response time</td><td>300 ms</td><td>8,000 ms</td></tr><tr><td>Error rate</td><td>0.1%</td><td>25%</td></tr><tr><td>Throughput</td><td>500 req/sec</td><td>250 req/sec</td></tr></tbody></table>
+<p><strong>Analysis:</strong></p>
+<ul>
+<li class="">CPU utilization is almost saturated.</li>
+<li class="">Memory usage is approaching its limit.</li>
+<li class="">Response time has increased significantly.</li>
+<li class="">Error rate has increased.</li>
+<li class="">Throughput has decreased despite increasing workload.</li>
+</ul>
+<p>This indicates that the system is overloaded and may have reached or exceeded its sustainable capacity.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stress-testing-process">Stress testing process<a href="#stress-testing-process" class="hash-link" aria-label="Direct link to Stress testing process" title="Direct link to Stress testing process" translate="no">​</a></h2>
+<p>A typical stress testing process follows these steps.</p>
+<ol>
+<li class="">
+<p><strong>Step 1: Understand the system</strong></p>
+<p>Identify the system architecture, application components, servers, databases, network infrastructure, and dependencies.</p>
+</li>
+<li class="">
+<p><strong>Step 2: Define testing objectives</strong></p>
+<p>Decide what needs to be evaluated.</p>
+<p>Examples:</p>
+<ul>
+<li class="">Maximum concurrent users.</li>
+<li class="">Maximum transactions per second.</li>
+<li class="">Maximum server CPU utilization.</li>
+<li class="">Recovery time after failure.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Step 3: Define the workload</strong></p>
+<p>Determine the number of virtual users, request frequency, transaction types, data volume, and workload duration.</p>
+</li>
+<li class="">
+<p><strong>Step 4: Set up the testing environment</strong></p>
+<p>Prepare the application, test servers, database, network, monitoring tools, and test data.</p>
+</li>
+<li class="">
+<p><strong>Step 5: Establish baseline performance</strong></p>
+<p>Measure normal system performance before applying stress.</p>
+<p>Record response time, throughput, CPU utilization, memory utilization, and error rates.</p>
+</li>
+<li class="">
+<p><strong>Step 6: Execute stress tests</strong></p>
+<p>Gradually increase the workload beyond normal operating capacity. Also test sudden spikes and sustained high workloads where relevant.</p>
+</li>
+<li class="">
+<p><strong>Step 7: Monitor system behavior</strong></p>
+<p>Collect performance metrics and application logs while the test is running.</p>
+</li>
+<li class="">
+<p><strong>Step 8: Identify failures and bottlenecks</strong></p>
+<p>Determine whether the CPU, memory, database, network, or application code is responsible for performance degradation.</p>
+</li>
+<li class="">
+<p><strong>Step 9: Test recovery</strong></p>
+<p>Reduce the workload and observe whether the system returns to normal operation.</p>
+</li>
+<li class="">
+<p><strong>Step 10: Prepare the test report</strong></p>
+<p>Document test results, identified defects, maximum sustainable capacity, failure conditions, and recommendations.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stress-testing-an-online-banking-application">Stress testing an online banking application<a href="#stress-testing-an-online-banking-application" class="hash-link" aria-label="Direct link to Stress testing an online banking application" title="Direct link to Stress testing an online banking application" translate="no">​</a></h2>
+<p>Consider an online banking system that supports:</p>
+<ul>
+<li class="">Customer login.</li>
+<li class="">Account balance checking.</li>
+<li class="">Money transfers.</li>
+<li class="">Transaction history.</li>
+<li class="">Bill payments.</li>
+</ul>
+<p>The application normally handles 5,000 concurrent users.</p>
+<p><strong>Testing scenario:</strong></p>
+<ol>
+<li class="">Start the test with 1,000 virtual users.</li>
+<li class="">Increase the number to 5,000.</li>
+<li class="">Increase to 10,000.</li>
+<li class="">Increase to 15,000.</li>
+<li class="">Continue increasing until significant degradation or failure occurs.</li>
+<li class="">Monitor server and database performance.</li>
+<li class="">Stop increasing the workload.</li>
+<li class="">Reduce the load and verify system recovery.</li>
+</ol>
+<p><strong>Possible issues identified:</strong></p>
+<ul>
+<li class="">Login requests time out.</li>
+<li class="">Database connections become exhausted.</li>
+<li class="">Money transfer requests fail.</li>
+<li class="">Server CPU utilization reaches 100%.</li>
+<li class="">Transaction processing becomes slow.</li>
+<li class="">Application servers stop responding.</li>
+</ul>
+<p><strong>Expected outcome:</strong></p>
+<p>The system should fail gracefully rather than corrupting transaction data. It should also recover correctly when the workload decreases.</p>
+<p>For a banking application, data integrity, transaction consistency, and prevention of duplicate transactions are particularly important.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="interview-questions-and-answers">Interview questions and answers<a href="#interview-questions-and-answers" class="hash-link" aria-label="Direct link to Interview questions and answers" title="Direct link to Interview questions and answers" translate="no">​</a></h2>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>What is stress testing?</summary><div><div class="collapsibleContent_i85q"><p>Stress testing is a type of performance testing that evaluates how a system behaves under extreme workloads beyond its normal operating capacity. It identifies the breaking point, bottlenecks, stability issues, and recovery capabilities.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>What is the main purpose of stress testing?</summary><div><div class="collapsibleContent_i85q"><p>The main purpose is to determine the maximum capacity of a system and evaluate how it behaves when overloaded.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>What is the difference between load testing and stress testing?</summary><div><div class="collapsibleContent_i85q"><p>Load testing evaluates performance under expected workloads, whereas stress testing evaluates system behavior beyond expected workloads.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>What happens when a system fails during stress testing?</summary><div><div class="collapsibleContent_i85q"><p>The tester analyzes the failure, identifies its root cause, evaluates error handling, and checks whether the system can recover without data loss or corruption.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>Which tools are used for stress testing?</summary><div><div class="collapsibleContent_i85q"><p>Common tools include JMeter, LoadRunner, Gatling, k6, and Locust.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>What is a bottleneck in stress testing?</summary><div><div class="collapsibleContent_i85q"><p>A bottleneck is a component that limits overall system performance, such as CPU, memory, network bandwidth, database connections, or inefficient application code.</p></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>Why is recovery testing important?</summary><div><div class="collapsibleContent_i85q"><p>It verifies that the system can return to normal operation after the extreme workload is removed.</p></div></div></details>
+<p><strong>Advantages of stress testing</strong></p>
+<ol>
+<li class="">Identifies system limitations before production deployment.</li>
+<li class="">Helps prevent unexpected application crashes.</li>
+<li class="">Improves system reliability and stability.</li>
+<li class="">Identifies hardware and software bottlenecks.</li>
+<li class="">Helps evaluate infrastructure scalability.</li>
+<li class="">Improves error handling and fault tolerance.</li>
+<li class="">Helps verify recovery mechanisms.</li>
+<li class="">Reduces the risk of service outages during peak demand.</li>
+</ol>
+<p><strong>Limitations of stress testing</strong></p>
+<ol>
+<li class="">Requires specialized tools and technical expertise.</li>
+<li class="">Can be expensive for large-scale systems.</li>
+<li class="">Requires a properly configured testing environment.</li>
+<li class="">Extreme testing can cause service disruption if performed in production.</li>
+<li class="">Results may not perfectly represent real-world user behavior.</li>
+<li class="">Testing may require significant infrastructure resources.</li>
+</ol>
+<p><strong>Best practices for stress testing</strong>**</p>
+<ul>
+<li class="">Perform tests in a controlled environment.</li>
+<li class="">Use realistic user behavior and workload patterns.</li>
+<li class="">Establish baseline performance before testing.</li>
+<li class="">Increase workloads systematically.</li>
+<li class="">Monitor CPU, RAM, disk, network, and database resources.</li>
+<li class="">Include failure and recovery scenarios.</li>
+<li class="">Verify data integrity after testing.</li>
+<li class="">Document all test results.</li>
+<li class="">Repeat tests after performance optimization.</li>
+<li class="">Define clear pass/fail criteria before execution.</li>
+</ul>
+<p><strong>Remember this key difference:</strong></p>
+<ul>
+<li class="">Performance testing asks: How well does the system perform?</li>
+<li class="">Load testing asks: How well does the system perform under expected workloads?</li>
+<li class="">Stress testing asks: What happens when the system is pushed beyond its normal capacity?</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/handbook/docs/software-testing/Load Testing"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Load Testing</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/handbook/docs/software-testing/Soak Testing"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Soak Testing</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#inside-stress-testing" class="table-of-contents__link toc-highlight">Inside Stress Testing</a></li><li><a href="#types-of-stress-testing" class="table-of-contents__link toc-highlight">Types of stress testing</a><ul><li><a href="#application-stress-testing" class="table-of-contents__link toc-highlight">Application stress testing</a></li><li><a href="#server-stress-testing" class="table-of-contents__link toc-highlight">Server stress testing</a></li><li><a href="#database-stress-testing" class="table-of-contents__link toc-highlight">Database stress testing</a></li><li><a href="#network-stress-testing" class="table-of-contents__link toc-highlight">Network stress testing</a></li><li><a href="#endurance-stress-testing" class="table-of-contents__link toc-highlight">Endurance stress testing</a></li><li><a href="#spike-stress-testing" class="table-of-contents__link toc-highlight">Spike stress testing</a></li></ul></li><li><a href="#stress-testing-vs-load-testing-vs-performance-testing" class="table-of-contents__link toc-highlight">Stress testing vs. load testing vs. performance testing</a></li><li><a href="#important-metrics-used-in-stress-testing" class="table-of-contents__link toc-highlight">Important metrics used in stress testing</a></li><li><a href="#stress-testing-process" class="table-of-contents__link toc-highlight">Stress testing process</a></li><li><a href="#stress-testing-an-online-banking-application" class="table-of-contents__link toc-highlight">Stress testing an online banking application</a></li><li><a href="#interview-questions-and-answers" class="table-of-contents__link toc-highlight">Interview questions and answers</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Quick Links</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/handbook/docs/dsa">Data Structure &amp; Algorithms</a></li><li class="footer__item"><a class="footer__link-item" href="/handbook/docs/aws">Amazon Web Services</a></li><li class="footer__item"><a href="https://tamimehsan.github.io/interview-questions-bangladesh/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Interview Questions (BD)<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Online Judges</div><ul class="footer__items clean-list"><li class="footer__item"><a href="http://codeforces.com/profile/masum1834e" target="_blank" rel="noopener noreferrer" class="footer__link-item">Codeforces<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://leetcode.com/u/masum1834e/" target="_blank" rel="noopener noreferrer" class="footer__link-item">LeetCode<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.codechef.com/users/masum184e" target="_blank" rel="noopener noreferrer" class="footer__link-item">CodeChef<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Join My Network</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.linkedin.com/in/masum1834e/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Linkedin<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.github.com/masum184e" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.facebook.com/masum184e" target="_blank" rel="noopener noreferrer" class="footer__link-item">Facebook<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Engage Me</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://wa.me/+8801400095352" target="_blank" rel="noopener noreferrer" class="footer__link-item">Whatsapp<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://t.me/masum184e" target="_blank" rel="noopener noreferrer" class="footer__link-item">Telegram<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="mailto:masum184e@gmail.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Email<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">
+  Built with <a href="https://docusaurus.io/" target="_blank" rel="noopener noreferrer">Docusaurus</a>.
+  © 2026
+  <a href="https://mdmasumbillah.vercel.app/" target="_blank" rel="noopener noreferrer">Md Masum Billah</a>.
+</div></div></div></footer></div>
+</body>
+</html>
