@@ -8,7 +8,7 @@ import Heading from "@theme/Heading";
 
 import styles from "./index.module.css";
 import LearningModules from "../components/LearningModules";
-import { backend, databases, fundamentals, languages } from "../data/data";
+import { backend, databases, fundamentals, languages, softwareEngineering } from "../data/data";
 
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
@@ -48,6 +48,10 @@ export default function Home(): ReactNode {
           <LearningModules
             title="Fundamentals of Computer Science"
             modules={fundamentals}
+          />
+          <LearningModules
+            title="Software Engineering"
+            modules={softwareEngineering}
           />
           <LearningModules title="Databases" modules={databases} />
           <LearningModules title="Backend Technologies" modules={backend} />

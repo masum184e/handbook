@@ -21,6 +21,16 @@ const fundamentals = [
     },
 ]
 
+const softwareEngineering = [
+    {
+        title: "Software Testing",
+        description:
+            "Evaluate and verify that a software application works as expected and meets its requirements",
+        link: "/docs/software-testing",
+        Svg: require("@site/static/icons/software-testing.svg").default,
+    },
+];
+
 const databases = [
     {
         title: "Database Design",
@@ -162,4 +172,4 @@ const languages = [
     // },
 ];
 
-export { fundamentals, backend, languages, databases }
+export { fundamentals, softwareEngineering, backend, languages, databases }
