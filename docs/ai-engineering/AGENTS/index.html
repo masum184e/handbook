@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">AGENTS.md | Md Masum Billah - Handbook</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://masum184e.github.io/handbook/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://masum184e.github.io/handbook/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://masum184e.github.io/handbook/docs/ai-engineering/AGENTS"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="AGENTS.md | Md Masum Billah - Handbook"><meta data-rh="true" name="description" content="AGENTS.md is a Markdown-based instruction file used to guide AI coding agents when they work inside a software repository. It tells an AI agent how to understand, navigate, modify, test, and maintain a codebase according to the project&#x27;s conventions and requirements."><meta data-rh="true" property="og:description" content="AGENTS.md is a Markdown-based instruction file used to guide AI coding agents when they work inside a software repository. It tells an AI agent how to understand, navigate, modify, test, and maintain a codebase according to the project&#x27;s conventions and requirements."><link data-rh="true" rel="icon" href="/handbook/img/mb-logo.png"><link data-rh="true" rel="canonical" href="https://masum184e.github.io/handbook/docs/ai-engineering/AGENTS"><link data-rh="true" rel="alternate" href="https://masum184e.github.io/handbook/docs/ai-engineering/AGENTS" hreflang="en"><link data-rh="true" rel="alternate" href="https://masum184e.github.io/handbook/docs/ai-engineering/AGENTS" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://Z4KTJJ1USA-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Engineering","item":"https://masum184e.github.io/handbook/docs/category/ai-engineering"},{"@type":"ListItem","position":2,"name":"AGENTS.md","item":"https://masum184e.github.io/handbook/docs/ai-engineering/AGENTS"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="Md Masum Billah - Handbook" href="/handbook/opensearch.xml"><link rel="stylesheet" href="/handbook/assets/css/styles.82264dc9.css">
-<script src="/handbook/assets/js/runtime~main.f99085fe.js" defer="defer"></script>
+<script src="/handbook/assets/js/runtime~main.ee24faa7.js" defer="defer"></script>
 <script src="/handbook/assets/js/main.cd214c94.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -121,14 +121,13 @@
 <p>They complement each other rather than replace each other.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="agentsmd-support-in-ai-coding-tools"><code>AGENTS.md</code> Support in AI Coding Tools<a href="#agentsmd-support-in-ai-coding-tools" class="hash-link" aria-label="Direct link to agentsmd-support-in-ai-coding-tools" title="Direct link to agentsmd-support-in-ai-coding-tools" translate="no">​</a></h2>
 <p>The format is designed to be tool-independent, although automatic discovery depends on each tool.</p>
-<p>Examples include:</p>
 <table><thead><tr><th>Coding agent</th><th>AGENTS.md support</th></tr></thead><tbody><tr><td>OpenAI Codex</td><td>Native</td></tr><tr><td>Cursor</td><td>Supported</td></tr><tr><td>Google Jules</td><td>Supported</td></tr><tr><td>Amp</td><td>Supported</td></tr><tr><td>GitHub Copilot</td><td>Supported in applicable agent workflows</td></tr><tr><td>Aider</td><td>Can be configured</td></tr></tbody></table>
-<p>Some tools require configuration or use additional instruction-file conventions. Do not assume every tool automatically discovers the file.
-Useful resources:</p>
+<p>Some tools require configuration or use additional instruction-file conventions. Do not assume every tool automatically discovers the file.</p>
+<p>Useful resources:</p>
 <ul>
-<li class=""><a href="https://agents.md/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="">Official AGENTS.md website</a></li>
-<li class=""><a href="https://github.com/openai/codex?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="">OpenAI Codex GitHub repository</a></li>
-<li class=""><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="">Codex AGENTS.md configuration documentation</a></li>
+<li class=""><a href="https://agents.md/" target="_blank" rel="noopener noreferrer" class="">Official AGENTS.md website</a></li>
+<li class=""><a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="">OpenAI Codex GitHub repository</a></li>
+<li class=""><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer" class="">Codex AGENTS.md configuration documentation</a></li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="best-practices-for-writing-agentsmd">Best practices for writing <code>AGENTS.md</code><a href="#best-practices-for-writing-agentsmd" class="hash-link" aria-label="Direct link to best-practices-for-writing-agentsmd" title="Direct link to best-practices-for-writing-agentsmd" translate="no">​</a></h2>
 <p>A good instruction file should be concise, specific, actionable, and consistent with the actual codebase.</p>
@@ -145,7 +144,9 @@ Useful resources:</p>
 <li class=""><strong>Avoid contradictions:</strong> Ensure different instruction files do not conflict unnecessarily.</li>
 <li class=""><strong>Keep it updated:</strong> Update instructions when the architecture or development workflow changes.</li>
 </ol>
+<blockquote>
 <p>One important technical detail: Codex has a default project instruction size limit of 32 KiB. Large instruction files may be truncated, so keeping the most important information first is useful.</p>
+</blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="important-limitations">Important limitations<a href="#important-limitations" class="hash-link" aria-label="Direct link to Important limitations" title="Direct link to Important limitations" translate="no">​</a></h2>
 <p><code>AGENTS.md</code> is powerful, but it does not guarantee that an AI agent will behave correctly.</p>
 <p>Understand these limitations:</p>
