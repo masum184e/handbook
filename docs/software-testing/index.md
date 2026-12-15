@@ -534,3 +534,411 @@ You can use this template when testing any software application.
 | Actual Result   |                       |
 | Status          | Pass / Fail / Blocked |
 | Priority        | High / Medium / Low   |
+
+## AskIIT Login Module – Software Testing Report
+
+### STLC-1: Requirement Analysis
+
+#### Functional Requirements
+
+The following functional requirements define the expected behaviour of the AskIIT login module.
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| REQ-01 | User can enter an email address. | High |
+| REQ-02 | User can enter a password. | High |
+| REQ-03 | Email and password fields are required. | High |
+| REQ-04 | Password visibility can be toggled. | Medium |
+| REQ-05 | Login submits a POST request to the authentication API. | Critical |
+| REQ-06 | Successful authentication redirects the user to the dashboard. | Critical |
+| REQ-07 | Authentication credentials or tokens are handled according to the security policy. | Critical |
+| REQ-08 | Invalid credentials display an appropriate error message. | High |
+| REQ-09 | Loading state prevents duplicate submissions. | Medium |
+| REQ-10 | API and network failures are handled gracefully. | High |
+
+#### Non-Functional Requirements
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| NREQ-01 | Login credentials must be transmitted over HTTPS in production. | Critical |
+| NREQ-02 | Passwords must not be exposed in application logs. | Critical |
+| NREQ-03 | Authentication errors must not reveal whether an account exists. | High |
+| NREQ-04 | Login API 95th-percentile response time ≤ 1,000 ms under normal load (target to be confirmed by the team). | High |
+| NREQ-05 | The login interface must work on desktop and mobile screens. | Medium |
+| NREQ-06 | Form controls must support keyboard navigation. | High |
+| NREQ-07 | Validation and error messages must be understandable and accessible. | Medium |
+| NREQ-08 | Authentication sessions must expire according to the security policy. | High |
+| NREQ-09 | Repeated failed login attempts must be handled by the rate-limiting policy. | High |
+| NREQ-10 | The application must handle unexpected API responses without crashing. | High |
+
+### STLC-2: Test Planning
+
+#### Testing Strategy
+
+All automated testing uses JavaScript/TypeScript tools. The FastAPI backend is tested as a black box over HTTP, so no Python test code is needed.
+
+| Testing Level | Scope | Tool |
+| --- | --- | --- |
+| Unit Testing | Validation and utility functions | Jest (via `next/jest`) |
+| Component Testing | Login form and UI interactions | Jest + React Testing Library + user-event |
+| API Mocking | Simulated API success, errors and failures in component tests | MSW (Mock Service Worker) |
+| API Integration Testing | `POST /auth/login` on a running test server | Jest + Supertest |
+| End-to-End Testing | Complete login workflow in a real browser | Playwright |
+| Accessibility Testing | Keyboard access, labels, ARIA | jest-axe + @axe-core/playwright |
+| Security Testing | Tokens, cookies, error messages, rate limiting | Supertest + Playwright + manual checks |
+| Performance Testing | Response time and error rate under load | k6 |
+| Compatibility Testing | Browsers and screen sizes | Playwright projects (Chromium, Firefox, WebKit, mobile emulation) |
+| Regression Testing | Re-run of all automated suites | Jest + Playwright (locally or in CI) |
+
+#### Test Environment
+
+| Component | Configuration |
+| --- | --- |
+| Frontend | Next.js 15, React 19 |
+| Backend | FastAPI |
+| Database | PostgreSQL |
+| Runtime for tests | Node.js LTS |
+| Unit / Component Runner | Jest |
+| API Mocking | MSW |
+| API Testing | Supertest |
+| Browser Testing | Playwright |
+| Performance Testing | k6 |
+| Browsers | Chromium, Firefox, WebKit |
+| Environment | Local / staging test environment |
+
+> **Important:** Testing must use an isolated environment and synthetic accounts. Production passwords and production user records must never be used.
+
+### STLC-3: Test Scenario Preparation
+
+#### Functional Test Scenarios
+
+| Scenario ID | Test Scenario |
+| --- | --- |
+| FTS-01 | Verify that the login page loads correctly. |
+| FTS-02 | Verify login using valid credentials. |
+| FTS-03 | Verify login using an unknown email. |
+| FTS-04 | Verify login using an incorrect password. |
+| FTS-05 | Verify login with an empty email field. |
+| FTS-06 | Verify login with an empty password field. |
+| FTS-07 | Verify login with both fields empty. |
+| FTS-08 | Verify email format validation. |
+| FTS-09 | Verify password visibility toggle. |
+| FTS-10 | Verify loading state and duplicate submission prevention. |
+| FTS-11 | Verify authentication token or session handling. |
+| FTS-12 | Verify redirection after successful authentication. |
+| FTS-13 | Verify HTTP 401 error handling. |
+| FTS-14 | Verify HTTP 500 error handling. |
+| FTS-15 | Verify network failure handling. |
+| FTS-16 | Verify malformed API response handling. |
+| FTS-17 | Verify error behaviour during retry. |
+| FTS-18 | Verify form submission using the Enter key. |
+
+#### Non-Functional Test Scenarios
+
+| Scenario ID | Test Scenario |
+| --- | --- |
+| NFTS-01 | Verify secure transmission of login credentials. |
+| NFTS-02 | Verify passwords are not exposed in logs. |
+| NFTS-03 | Verify generic authentication error messages. |
+| NFTS-04 | Verify login response time under normal load. |
+| NFTS-05 | Verify responsiveness on mobile screens. |
+| NFTS-06 | Verify keyboard accessibility. |
+| NFTS-07 | Verify error-message readability and accessibility. |
+| NFTS-08 | Verify session expiration. |
+| NFTS-09 | Verify rate limiting for repeated failed logins. |
+| NFTS-10 | Verify compatibility across supported browsers. |
+
+### STLC-4: Test Case Development
+
+Each test case lists its condition, expected result, priority and the tool that automates it.
+
+#### Functional Test Cases
+
+| Test ID | Condition / Input | Expected Result | Priority | Tool |
+| --- | --- | --- | --- | --- |
+| FTC-01 | Open `/signin`. | Login form renders correctly. | High | Playwright |
+| FTC-02 | Enter valid email and password. | Authentication succeeds and dashboard opens. | Critical | Playwright |
+| FTC-03 | Enter an unknown email. | Generic authentication error appears. | High | Jest + Supertest |
+| FTC-04 | Enter an incorrect password. | Generic authentication error appears. | High | Jest + Supertest |
+| FTC-05 | Leave email empty. | Required-field validation appears. | High | Jest + RTL |
+| FTC-06 | Leave password empty. | Required-field validation appears. | High | Jest + RTL |
+| FTC-07 | Leave both fields empty. | Required-field validation appears; no request is sent. | High | Jest + RTL + MSW |
+| FTC-08 | Enter an invalid email format. | Invalid email is rejected. | High | Jest + RTL |
+| FTC-09 | Click the password visibility icon. | Field switches between hidden and visible. | Medium | Jest + RTL |
+| FTC-10 | Submit the login form. | Loading indicator appears while processing. | Medium | Jest + RTL + MSW |
+| FTC-11 | Click submit rapidly several times. | Only one authentication request is sent. | High | Jest + RTL + MSW |
+| FTC-12 | API returns a valid authentication response. | Token/session is stored according to policy. | Critical | Playwright |
+| FTC-13 | API returns HTTP 200 with a valid body. | User is redirected to the dashboard. | Critical | Jest + RTL (mocked router) |
+| FTC-14 | API returns HTTP 401. | Authentication error appears. | High | Jest + RTL + MSW |
+| FTC-15 | API returns HTTP 500. | Generic server error appears. | High | Jest + RTL + MSW |
+| FTC-16 | API is unreachable. | Network error appears; app does not crash. | High | Jest + RTL + MSW |
+| FTC-17 | API returns malformed JSON. | Response is handled gracefully. | Medium | Jest + RTL + MSW |
+| FTC-18 | Press Enter in the password field. | Form submits. | Medium | Jest + RTL + user-event |
+
+#### Non-Functional Test Cases
+
+| Test ID | Condition / Input | Expected Result | Priority | Tool |
+| --- | --- | --- | --- | --- |
+| NFTC-01 | Submit credentials on the production/staging URL. | Request uses HTTPS. | Critical | Playwright + manual |
+| NFTC-02 | Log in, then inspect frontend and backend logs. | Passwords and tokens are not logged. | Critical | Manual |
+| NFTC-03 | Compare unknown-email and wrong-password responses. | Status and message are identical. | High | Jest + Supertest |
+| NFTC-04 | Run the login load test. | p95 ≤ 1,000 ms and error rate < 1%. | High | k6 |
+| NFTC-05 | Open the login page on mobile viewports. | Layout is responsive and usable. | Medium | Playwright |
+| NFTC-06 | Navigate the form with Tab, Shift+Tab and Enter. | All controls reachable in logical order. | High | Playwright + jest-axe |
+| NFTC-07 | Inspect validation messages. | Messages are clear and announced to screen readers. | Medium | jest-axe + manual |
+| NFTC-08 | Let a session expire (short expiry in test config). | Expired token is rejected (401). | High | Jest + Supertest |
+| NFTC-09 | Send repeated failed logins. | Rate limit is enforced (e.g. HTTP 429). | High | Jest + Supertest |
+| NFTC-10 | Run the E2E suite in each browser project. | Behaviour is consistent. | Medium | Playwright |
+| NFTC-11 | Inspect the URL after login. | No token in URL parameters. | Critical | Playwright |
+| NFTC-12 | Inspect the password field on load. | Password is masked by default. | Medium | Jest + RTL |
+| NFTC-13 | Test at several screen resolutions. | No overflow or broken controls. | Medium | Playwright |
+| NFTC-14 | Simulate unexpected API responses. | App stays stable and shows feedback. | High | Jest + RTL + MSW |
+| NFTC-15 | Inspect session cookies (if cookie-based auth is used). | `Secure`, `HttpOnly` and `SameSite` are set. | Critical | Playwright (`context.cookies()`) |
+
+#### Requirement Traceability
+
+| Requirement | Test Cases |
+| --- | --- |
+| REQ-01 – REQ-03 | FTC-05, FTC-06, FTC-07, FTC-08 |
+| REQ-04 | FTC-09, NFTC-12 |
+| REQ-05 – REQ-07 | FTC-02, FTC-12, FTC-13, NFTC-11, NFTC-15 |
+| REQ-08 | FTC-03, FTC-04, FTC-14 |
+| REQ-09 | FTC-10, FTC-11 |
+| REQ-10 | FTC-15, FTC-16, FTC-17, NFTC-14 |
+| NREQ-01 – NREQ-03 | NFTC-01, NFTC-02, NFTC-03 |
+| NREQ-04 | NFTC-04 |
+| NREQ-05 – NREQ-07 | NFTC-05, NFTC-06, NFTC-07, NFTC-13 |
+| NREQ-08 – NREQ-10 | NFTC-08, NFTC-09, NFTC-10, NFTC-14 |
+
+#### Test Data
+
+Synthetic accounts are created in the test database. Credentials are read from a `.env.test` file rather than hard-coded in test files.
+
+| Test Data ID | Email | Password | Purpose |
+| --- | --- | --- | --- |
+| TD-01 | `valid@example.test` | `ValidTest123!` | Valid credentials |
+| TD-02 | `unknown@example.test` | `ValidTest123!` | Unknown account |
+| TD-03 | `valid@example.test` | `WrongPassword123!` | Incorrect password |
+| TD-04 | *Empty* | *Empty* | Required-field validation |
+| TD-05 | `invalid-email` | `ValidTest123!` | Invalid email format |
+| TD-06 | `valid@example.test` | *Empty* | Missing password |
+| TD-07 | *Empty* | `ValidTest123!` | Missing email |
+| TD-08 | `session@example.test` | `ValidTest123!` | Session-expiry testing |
+| TD-09 | `load01@example.test` … `load20@example.test` | `ValidTest123!` | k6 load testing (one account per virtual user) |
+
+### STLC-5: Test Environment Setup
+
+#### Project Structure
+
+```text
+askiit/
+├── client/                     # Next.js app + frontend tests
+│   ├── src/app/signin/page.tsx
+│   ├── __tests__/
+│   │   └── signin.test.tsx     # Jest + RTL + MSW
+│   ├── mocks/
+│   │   ├── handlers.ts         # MSW request handlers
+│   │   └── server.ts
+│   ├── e2e/
+│   │   └── login.spec.ts       # Playwright
+│   ├── jest.config.ts
+│   ├── jest.setup.ts
+│   ├── playwright.config.ts
+│   └── package.json
+├── api-tests/                  # Jest + Supertest against FastAPI
+│   ├── auth.api.test.ts
+│   ├── jest.config.js
+│   └── package.json
+├── load-tests/
+│   └── login.k6.js             # k6 script
+└── server/                     # FastAPI app (system under test)
+```
+
+#### Frontend Unit and Component Tests (Jest)
+
+Install dependencies:
+
+```bash
+cd client
+npm install -D jest jest-fixed-jsdom @types/jest ts-node @testing-library/react @testing-library/dom @testing-library/jest-dom @testing-library/user-event msw jest-axe @types/jest-axe
+```
+
+`jest.config.ts`:
+
+```ts
+import type { Config } from 'jest';
+import nextJest from 'next/jest.js';
+
+const createJestConfig = nextJest({ dir: './' });
+
+const config: Config = {
+  testEnvironment: 'jest-fixed-jsdom', // jsdom with fetch/streams that MSW v2 needs
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  testPathIgnorePatterns: ['<rootDir>/e2e/'],
+  moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
+  coverageProvider: 'v8',
+};
+
+export default createJestConfig(config);
+```
+
+`jest.setup.ts`:
+
+```ts
+import '@testing-library/jest-dom';
+import { server } from './mocks/server';
+
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+```
+
+`mocks/handlers.ts` and `mocks/server.ts`:
+
+```ts
+// handlers.ts
+import { http, HttpResponse } from 'msw';
+
+export const handlers = [
+  http.post('*/auth/login', async ({ request }) => {
+    const { email, password } = (await request.json()) as { email: string; password: string };
+    if (email === 'valid@example.test' && password === 'ValidTest123!') {
+      return HttpResponse.json({ access_token: 'test-token', token_type: 'bearer' });
+    }
+    return HttpResponse.json({ detail: 'Invalid email or password' }, { status: 401 });
+  }),
+];
+
+// server.ts
+import { setupServer } from 'msw/node';
+import { handlers } from './handlers';
+export const server = setupServer(...handlers);
+```
+
+Scripts in `client/package.json`:
+
+```json
+{
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:e2e": "playwright test"
+  }
+}
+```
+
+
+#### Performance Tests (k6)
+
+k6 scripts are written in JavaScript but run in k6's own engine, not Node.js, so k6 is installed as a standalone program rather than through npm:
+
+```bash
+# Windows
+winget install k6 --source winget
+# macOS
+brew install k6
+# Docker
+docker pull grafana/k6
+```
+
+`load-tests/login.k6.js`:
+
+```js
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '30s', target: 20 },
+    { duration: '1m', target: 20 },
+    { duration: '30s', target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<1000'],
+    http_req_failed: ['rate<0.01'],
+    checks: ['rate>0.99'],
+  },
+};
+
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000';
+
+export default function () {
+  const n = String(((__VU - 1) % 20) + 1).padStart(2, '0');
+  const res = http.post(
+    `${BASE_URL}/auth/login`,
+    JSON.stringify({ email: `load${n}@example.test`, password: __ENV.TEST_PASSWORD }),
+    { headers: { 'Content-Type': 'application/json' } },
+  );
+  check(res, { 'status is 200': (r) => r.status === 200 });
+  sleep(1);
+}
+```
+
+Run:
+
+```bash
+k6 run -e BASE_URL=http://localhost:8000 -e TEST_PASSWORD=ValidTest123! load-tests/login.k6.js
+```
+
+> **Note:** Rate limiting can block load-test traffic. Use the separate load accounts (TD-09) or raise the limit in the performance environment only, and verify rate limiting separately (NFTC-09).
+
+### STLC-6: Test Execution and Defect Reporting
+
+#### Test Execution Process
+
+1. Run frontend unit and component tests: `npm test` (in `client/`).
+2. Start the FastAPI test server and run API tests: `npx jest` (in `api-tests/`).
+3. Run end-to-end and compatibility tests: `npx playwright test`.
+4. Run the load test: `k6 run load-tests/login.k6.js`.
+5. Perform manual checks (HTTPS, logs, readability).
+6. Record actual results against expected results.
+7. Document defects.
+8. Retest fixed defects.
+9. Run the full regression suite.
+
+#### Defect Reporting
+
+| Defect ID | Description | Severity | Status |
+| --- | --- | --- | --- |
+| BUG-01 | Login fails with valid credentials. | Critical | Example |
+| BUG-02 | Password visibility toggle does not work. | Medium | Example |
+| BUG-03 | Network error is not displayed. | High | Example |
+| BUG-04 | Duplicate login requests are processed. | High | Example |
+| BUG-05 | Invalid email format is accepted. | Medium | Example |
+
+> **Note:** These are illustrative records, not confirmed defects. Only defects actually found during testing belong in the final report.
+
+#### Retesting and Regression Testing
+
+1. Re-run the originally failed test case.
+2. Confirm the defect is resolved.
+3. Run related test cases.
+4. Run the full Jest and Playwright suites to confirm nothing else broke.
+5. Update defect status and execution results.
+
+### STLC-7: Test Closure
+
+#### Exit Criteria
+
+- [ ] All planned test cases executed or formally deferred.
+- [ ] Critical and high-severity defects resolved or formally accepted.
+- [ ] Fixed defects passed retesting.
+- [ ] Regression testing completed.
+- [ ] k6 thresholds passed.
+- [ ] Functional and non-functional results documented.
+- [ ] Remaining known issues reported.
+- [ ] Final testing report prepared.
+
+#### Final Deliverables
+
+| Deliverable | Description |
+| --- | --- |
+| Requirement Analysis | Functional and non-functional requirements |
+| Test Plan | Scope, strategy, tools and schedule |
+| Test Scenarios | Identified testing scenarios |
+| Test Cases | Functional and non-functional cases with traceability |
+| Test Data | Synthetic authentication accounts |
+| Test Execution Report | Actual results, Jest coverage, Playwright and k6 reports |
+| Defect Report | Identified and tracked defects |
+| Test Closure Report | Final testing assessment |
